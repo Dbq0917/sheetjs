@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>季度报表导出</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    textarea { width: 42rem; height: 18rem; font-family: monospace; }
+    button { padding: .5rem 1rem; margin-right: .75rem; }
+    #status { margin-top: 1rem; color: #333; }
+  </style>
+</head>
+<body>
+  <h1>季度报表导出</h1>
+  <p>网页下载与凌晨批处理共用同一套导出管线，逐格一致。</p>
+  <textarea id="model" placeholder="粘贴报表模型 JSON"></textarea>
+  <p>
+    <button onclick="download('xlsx')">下载 XLSX</button>
+    <button onclick="download('csv')">下载 CSV</button>
+  </p>
+  <div id="status"></div>
+  <script>
+    async function download(format) {
+      const status = document.getElementById("status");
+      let model;
+      try {
+        model = JSON.parse(document.getElementById("model").value);
+      } catch (error) {
+        status.textContent = "JSON 解析失败: " + error.message;
+        return;
+      }
+      const started = performance.now();
+      const response = await fetch("/export?format=" + format, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model })
+      });
+      if (!response.ok) {
+        status.textContent = "导出失败: " + await response.text();
+        return;
+      }
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "report." + format;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      const cells = response.headers.get("X-Amount-Cells") || "-";
+      status.textContent =
+        "导出成功，金额校验 " + cells + " 格，" +
+        blob.size + " 字节，耗时 " + Math.round(performance.now() - started) + " ms";
+    }
+  </script>
+</body>
+</html>

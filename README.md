@@ -27,6 +27,17 @@ Edit complex templates with ease; let out your inner Picasso with styling; make
 custom sheets with images/graphs/PivotTables; evaluate formula expressions and
 port calculations to web apps; automate common spreadsheet tasks, and much more!
 
+## 季度报表统一导出
+
+本仓库在 SheetJS 之上提供 `lib/` 统一导出管线，网页下载与凌晨批处理共用
+同一份代码，同一份模型两边导出逐格（字节级）一致。规范与验收口径见
+[`docs/EXPORT.md`](docs/EXPORT.md)。
+
+- 网页入口：`npm start`，浏览器打开提示的本地地址
+- 批处理：`npm run batch -- --input data.json [--template old.xlsx] --out r.xlsx [--csv r.csv]`
+- 测试：`npm test`
+- 示例模型与产物：`test_files/sample-model.json`、`test_files/sample-report.xlsx`
+
 > [!NOTE]
 > ### 💼 We're Hiring!
 > 
