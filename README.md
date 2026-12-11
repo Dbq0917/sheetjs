@@ -41,6 +41,16 @@ port calculations to web apps; automate common spreadsheet tasks, and much more!
 
 - [Downloadable Scripts and Modules](https://cdn.sheetjs.com)
 
+### Large Reconciliation Workbooks
+
+This task workspace adds a dependency-free streaming reader for 18-digit IDs, timezone-stable Excel dates, the fictional 1900-02-29 serial, and merged-cell propagation. Run the reproducible acceptance check with:
+
+```bash
+npm run verify:reconcile
+```
+
+See [`RECONCILE.md`](RECONCILE.md) for the API, CLI, fixture generator, and measured thresholds.
+
 ### License
 
 Please consult the attached LICENSE file for details.  All rights not explicitly

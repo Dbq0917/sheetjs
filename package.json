@@ -18,7 +18,8 @@
 		"spreadsheet"
 	],
 	"bin": {
-		"xlsx": "./bin/xlsx.njs"
+    "xlsx": "./bin/xlsx.njs",
+    "reconcile-xlsx": "./bin/reconcile-xlsx.js"
 	},
 	"main": "xlsx.js",
 	"module": "xlsx.mjs",
@@ -118,7 +119,9 @@
 		"tests-only": "make travis",
 		"build": "make",
 		"lint": "make fullint",
-		"dtslint": "dtslint types"
+    "dtslint": "dtslint types",
+    "verify:reconcile": "node scripts/verify-reconcile.js",
+    "reconcile": "node bin/reconcile-xlsx.js"
 	},
 	"config": {
 		"blanket": {
